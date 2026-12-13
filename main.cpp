@@ -2082,6 +2082,11 @@ int main(int argc, char *argv[])
 #ifdef USE_MOBILE
     delete qml;
 #else
+    // Before vesc, which is a context property of its engine
+    if (qmlUi) {
+        delete qmlUi;
+    }
+
     if (vesc) {
         delete vesc;
     }
@@ -2092,10 +2097,6 @@ int main(int argc, char *argv[])
 
     if (w) {
         delete w;
-    }
-
-    if (qmlUi) {
-        delete qmlUi;
     }
 #endif
 
